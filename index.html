@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Путь нефти: собери свой продукт</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-oil"/></svg>
+      <h1 class="brand-title">Путь нефти <span>собери свой продукт</span></h1>
+    </div>
+    <div class="progress" role="group" aria-label="Выполненные задания">
+      <ol class="segs" id="segs"></ol>
+      <span class="progress-count"><b id="done-count">0</b> из 8</span>
+    </div>
+    <button class="btn btn-ghost" id="btn-restart" type="button">Начать заново</button>
+  </header>
+
+  <main class="app">
+    <section class="scene-col" aria-label="Схема завода">
+      <div class="scene-wrap" id="scene-wrap"></div>
+
+      <div class="chainbar">
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <div class="chain-row">
+          <ol class="chain" id="chain" aria-label="Собранная цепочка"></ol>
+          <div class="chain-actions">
+            <button class="btn btn-ghost" id="btn-reset" type="button">Сбросить</button>
+            <button class="btn btn-primary" id="btn-finish" type="button">Получить продукт</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Задания">
+      <h2 class="panel-title">Задания</h2>
+      <p class="panel-hint">Нажмите на задание — маршрут подсветится на схеме</p>
+      <ol class="tasks" id="tasks"></ol>
+    </aside>
+  </main>
+
+  <!-- Стартовый экран -->
+  <div class="overlay" id="start" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="modal">
+      <svg class="modal-hero" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-oil"/></svg>
+      <h2 class="modal-title" id="start-title">Путь нефти:<br>собери свой продукт</h2>
+      <p class="modal-text">Вы — оператор нефтеперерабатывающего завода. Проведите нефть через установки и соберите 8 продуктов.</p>
+      <ol class="howto">
+        <li><b>1</b><span>Нажимайте на установки по порядку — нефть пойдёт по трубам.</span></li>
+        <li><b>2</b><span>Нажмите «Получить продукт».</span></li>
+        <li><b>3</b><span>Верный маршрут — продукт в копилке. Неверный — «неверный техпроцесс».</span></li>
+      </ol>
+      <ul class="teaser" id="teaser"></ul>
+      <button class="btn btn-primary btn-lg" id="btn-start" type="button">Начать</button>
+    </div>
+  </div>
+
+  <!-- Карточка продукта -->
+  <div class="overlay" id="result" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-note" hidden>
+    <div class="modal modal-result">
+      <div class="result-head">
+        <div class="result-icon" id="result-icon"></div>
+        <div>
+          <h2 class="modal-title" id="result-title"></h2>
+          <div class="result-stars" id="result-stars"></div>
+        </div>
+      </div>
+      <p class="result-chain" id="result-chain"></p>
+      <div class="result-params" id="result-params"></div>
+      <ol class="result-steps" id="result-steps"></ol>
+      <p class="modal-note" id="result-note"></p>
+      <button class="btn btn-primary btn-lg" id="btn-result-close" type="button">Дальше</button>
+    </div>
+  </div>
+
+  <!-- Финал: все продукты собраны -->
+  <div class="overlay" id="final" role="dialog" aria-modal="true" aria-labelledby="final-title" hidden>
+    <div class="modal">
+      <h2 class="modal-title" id="final-title">Все продукты собраны!</h2>
+      <p class="modal-text">Вы провели нефть через установки завода и получили 8 продуктов.</p>
+      <ul class="final-icons" id="final-icons"></ul>
+      <button class="btn btn-primary btn-lg" id="btn-final-restart" type="button">Начать заново</button>
+    </div>
+  </div>
+
+  <!-- Визуал установок: общий файл примитивов и по файлу на установку.
+       Обычные скрипты (не модули): так стенд открывается двойным кликом по index.html. -->
+  <script src="units/primitives.js"></script>
+  <script src="units/tank.js"></script>
+  <script src="units/avt.js"></script>
+  <script src="units/vacuum.js"></script>
+  <script src="units/reforming.js"></script>
+  <script src="units/cracking.js"></script>
+  <script src="units/hydrotreat.js"></script>
+  <script src="units/gfu.js"></script>
+  <script src="units/visbreaking.js"></script>
+  <script src="units/psa.js"></script>
+  <script src="units/claus.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
